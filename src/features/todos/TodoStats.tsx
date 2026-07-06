@@ -5,7 +5,7 @@ type Props = {
   counts: { total: number; completed: number; active: number };
 };
 
-export function TodoStats({ text, counts }: Props) {
+export const TodoStats = ({ text, counts }: Props) => {
   const items = [
     [text.total, counts.total],
     [text.completed, counts.completed],
@@ -27,4 +27,4 @@ export function TodoStats({ text, counts }: Props) {
       ))}
     </dl>
   );
-}
+};

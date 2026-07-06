@@ -7,6 +7,7 @@ export type Messages = {
   inputPlaceholder: string;
   add: string;
   emptyError: string;
+  tooLongError: string;
   emptyTitle: string;
   emptyDescription: string;
   total: string;
@@ -24,6 +25,7 @@ export const messages: Record<Language, Messages> = {
     inputPlaceholder: "例：Reactの配列操作を復習する",
     add: "追加",
     emptyError: "タスクを入力してください。",
+    tooLongError: "タスクは100文字以内で入力してください。",
     emptyTitle: "タスクはまだありません",
     emptyDescription: "上のフォームから最初のタスクを追加しましょう。",
     total: "すべて",
@@ -39,6 +41,7 @@ export const messages: Record<Language, Messages> = {
     inputPlaceholder: "e.g. Review React array operations",
     add: "Add",
     emptyError: "Enter a task.",
+    tooLongError: "Keep the task within 100 characters.",
     emptyTitle: "No tasks yet",
     emptyDescription: "Add your first task using the form above.",
     total: "Total",

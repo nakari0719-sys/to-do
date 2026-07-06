@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { addTodo, countTodos, deleteTodo, toggleTodo } from "./todoOperations";
-import type { Todo } from "./types";
+import type { Todo } from "./todoSchema";
 
 const task: Todo = { id: "1", title: "Learn React", completed: false };
 

@@ -4,7 +4,7 @@ import { TodoItem } from "./TodoItem";
 import { TodoStats } from "./TodoStats";
 import { useTodos } from "./useTodos";
 
-export function TodoApp({ text }: { text: Messages }) {
+export const TodoApp = ({ text }: { text: Messages }) => {
   const { todos, counts, add, toggle, remove } = useTodos();
 
   return (
@@ -33,4 +33,4 @@ export function TodoApp({ text }: { text: Messages }) {
       )}
     </>
   );
-}
+};

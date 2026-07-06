@@ -26,4 +26,36 @@ describe("TodoApp", () => {
     fireEvent.click(screen.getByRole("button", { name: "Add" }));
     expect(screen.getByRole("alert")).toHaveTextContent("Enter a task.");
   });
+
+  it("rejects a task longer than 100 characters", () => {
+    render(<TodoApp text={messages.en} />);
+    fireEvent.change(screen.getByLabelText("New task"), {
+      target: { value: "a".repeat(101) },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Add" }));
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Keep the task within 100 characters.",
+    );
+  });
+
+  it("shows the current title length", () => {
+    render(<TodoApp text={messages.en} />);
+    expect(screen.getByText("0 / 100")).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText("New task"), {
+      target: { value: "React" },
+    });
+    expect(screen.getByText("5 / 100")).toBeInTheDocument();
+  });
+
+  it("restores tasks from local storage", () => {
+    localStorage.setItem(
+      "todo-react-learning:todos",
+      JSON.stringify([{ id: "1", title: "Stored task", completed: false }]),
+    );
+
+    render(<TodoApp text={messages.en} />);
+
+    expect(screen.getByText("Stored task")).toBeInTheDocument();
+  });
 });

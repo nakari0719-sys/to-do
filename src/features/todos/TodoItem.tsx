@@ -2,7 +2,7 @@ import * as Checkbox from "@radix-ui/react-checkbox";
 import { CheckIcon, TrashIcon } from "@radix-ui/react-icons";
 import { match } from "ts-pattern";
 import type { Messages } from "../../i18n/messages";
-import type { Todo } from "./types";
+import type { Todo } from "./todoSchema";
 
 type Props = {
   todo: Todo;
@@ -11,7 +11,7 @@ type Props = {
   onDelete: (id: string) => void;
 };
 
-export function TodoItem({ todo, text, onToggle, onDelete }: Props) {
+export const TodoItem = ({ todo, text, onToggle, onDelete }: Props) => {
   const titleStyle = match(todo.completed)
     .with(true, () => "text-slate-400 line-through")
     .with(false, () => "text-slate-800")
@@ -42,4 +42,4 @@ export function TodoItem({ todo, text, onToggle, onDelete }: Props) {
       </button>
     </li>
   );
-}
+};

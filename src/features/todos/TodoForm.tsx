@@ -1,26 +1,28 @@
 import { useState, type FormEvent } from "react";
 import type { Messages } from "../../i18n/messages";
+import { MAX_TODO_TITLE_LENGTH } from "./todoSchema";
+import { parseTodoTitle } from "./todoValidation";
 
 type Props = {
   text: Messages;
   onAdd: (title: string) => void;
 };
 
-export function TodoForm({ text, onAdd }: Props) {
+export const TodoForm = ({ text, onAdd }: Props) => {
   const [title, setTitle] = useState("");
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<"empty" | "tooLong" | null>(null);
 
-  function submit(event: FormEvent) {
+  const submit = (event: FormEvent) => {
     event.preventDefault();
-    const trimmedTitle = title.trim();
-    if (!trimmedTitle) {
-      setError(true);
+    const result = parseTodoTitle(title);
+    if (!result.success) {
+      setError(result.reason);
       return;
     }
-    onAdd(trimmedTitle);
+    onAdd(result.title);
     setTitle("");
-    setError(false);
-  }
+    setError(null);
+  };
 
   return (
     <form
@@ -38,24 +40,34 @@ export function TodoForm({ text, onAdd }: Props) {
           id="new-todo"
           value={title}
           onChange={(event) => setTitle(event.target.value)}
+          maxLength={MAX_TODO_TITLE_LENGTH}
           placeholder={text.inputPlaceholder}
-          aria-invalid={error}
-          aria-describedby={error ? "todo-error" : undefined}
+          aria-invalid={error !== null}
+          aria-describedby={error ? "todo-error todo-count" : "todo-count"}
           className="min-w-0 flex-1 rounded-xl border border-slate-300 px-4 py-3 outline-none placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
         />
         <button className="rounded-xl bg-indigo-600 px-6 py-3 font-bold text-white outline-none hover:bg-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2">
           {text.add}
         </button>
       </div>
-      {error && (
-        <p
-          id="todo-error"
-          role="alert"
-          className="mt-2 text-sm font-medium text-rose-600"
+      <div className="mt-2 flex min-h-5 items-start justify-between gap-3">
+        {error && (
+          <p
+            id="todo-error"
+            role="alert"
+            className="text-sm font-medium text-rose-600"
+          >
+            {error === "empty" ? text.emptyError : text.tooLongError}
+          </p>
+        )}
+        <output
+          id="todo-count"
+          htmlFor="new-todo"
+          className="ml-auto text-xs font-medium text-slate-400"
         >
-          {text.emptyError}
-        </p>
-      )}
+          {title.length} / {MAX_TODO_TITLE_LENGTH}
+        </output>
+      </div>
     </form>
   );
-}
+};

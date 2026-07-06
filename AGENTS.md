@@ -9,8 +9,8 @@ Keep this file short. Detailed engineering rules and verification commands belon
 - Business goal: Provide a usable learning project in which each core React concept is visible and easy to study.
 - Primary users: People who want to manage work or personal tasks, especially beginner React developers.
 - Core workflows: Add a task, review the task list and counts, and mark or delete tasks.
-- Success metrics: Users can complete every core workflow on desktop and mobile in Japanese or English, and beginners can identify where array operations, state, and components are implemented.
-- Non-goals: Accounts, data synchronization, external APIs, databases, payments, analytics, and real notification delivery.
+- Success metrics: Tasks survive a browser reload, users can complete every core workflow on desktop and mobile in Japanese or English, and beginners can identify where array operations, state, and components are implemented.
+- Non-goals: Accounts, cross-device synchronization, external APIs, databases, editing, reordering, deadlines, categories, payments, analytics, deployment, and reminder notifications.
 
 ## Codex Operating Notes
 
@@ -21,6 +21,8 @@ Keep this file short. Detailed engineering rules and verification commands belon
 
 ## References
 
+- `docs/requirements.md`: product scope, functional requirements, and acceptance criteria.
+- `docs/development-instructions.md`: project-specific implementation instructions.
 - `docs/development-guidelines.md`: development workflow, coding standards, testing, and verification.
 - `skills/project-setup/SKILL.md`: use when the project is underspecified.
 - `skills/refactoring/SKILL.md`: use for behavior-preserving refactoring.

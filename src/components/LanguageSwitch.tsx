@@ -6,7 +6,7 @@ type Props = {
   onChange: (language: Language) => void;
 };
 
-export function LanguageSwitch({ language, onChange }: Props) {
+export const LanguageSwitch = ({ language, onChange }: Props) => {
   return (
     <ToggleGroup.Root
       type="single"
@@ -28,4 +28,4 @@ export function LanguageSwitch({ language, onChange }: Props) {
       ))}
     </ToggleGroup.Root>
   );
-}
+};

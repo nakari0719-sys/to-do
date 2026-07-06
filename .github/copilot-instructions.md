@@ -24,7 +24,7 @@ Primary users are people managing work or personal tasks and beginner React deve
 - Keep immutable array operations explicit and easy to study.
 - Avoid `any`; use precise types.
 - Prefer small components, pure functions, semantic HTML, and visible focus states.
-- Do not add persistence or external services without approval.
+- Keep persistence browser-local with `localStorage`; do not add external services without approval.
 - See `docs/development-guidelines.md` for full standards.
 
 ## Verification Commands

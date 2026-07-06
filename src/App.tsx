@@ -3,7 +3,7 @@ import { LanguageSwitch } from "./components/LanguageSwitch";
 import { TodoApp } from "./features/todos/TodoApp";
 import { messages, type Language } from "./i18n/messages";
 
-export function App() {
+export const App = () => {
   const [language, setLanguage] = useState<Language>("ja");
   const text = messages[language];
 
@@ -28,4 +28,4 @@ export function App() {
       </section>
     </main>
   );
-}
+};
